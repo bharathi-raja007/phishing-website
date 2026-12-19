@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishGuard AI | URL checker</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><nav><a href="/"><svg viewBox="0 0 32 36" width="29" aria-hidden="true"><path fill="#69e2bd" d="M16 0 31 6v10Q30 29 16 36 2 29 1 16V6Z"/><path fill="none" stroke="#102840" stroke-width="3.2" d="m8 16 6 6 10-11"/></svg>PhishGuard <span>AI</span></a><small>● &nbsp; Local analysis</small></nav></header>
+<main>
+<section class="intro">
+<div><b>URL CHECKER</b>
+<h1>Check a link before you click.</h1>
+<p>Look for phishing patterns without opening the website.</p></div>
+<svg width="142" viewBox="0 0 144 144" fill="none" stroke="#408e85" aria-hidden="true">
+<circle cx="72" cy="72" r="69" stroke-dasharray="2 5"/><circle cx="72" cy="72" r="54" opacity=".4"/><circle cx="72" cy="72" r="36" opacity=".4"/><path d="M72 72V18A54 54 0 0 1 123 54Z" fill="#b3f2dc" stroke="none"/><path d="m72 72 51-18M5 72h134M72 5v134" opacity=".55"/><g fill="#0d8374"><circle cx="72" cy="72" r="5"/><circle cx="103" cy="49" r="4"/><circle cx="42" cy="92" r="3"/></g></svg>
+</section>
+<section class="box">
+<form method="post" autocomplete="off">
+<label for="url">Website address</label>
+<div class="row"><input id="url" name="url" inputmode="url" spellcheck="false" placeholder="https://example.org" required maxlength="4096"><button>Analyze URL &nbsp; →</button></div>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+</form>
+<form method="post" class="samples">Try an example
+<button name="url" value="https://example.org">example.org</button>
+<button name="url" value="http://verify-account-382.example.test/login">verify-account-382.example.test</button></form>
+</section>
+{% if result %}
+<section class="box result {{'warn' if result.phishing or result.notes else ''}}">
+<b>MODEL PREDICTION</b>
+<h2>{{'Likely phishing' if result.phishing else 'Likely legitimate'}}</h2>
+<code>{{result.host}}</code>
+<p>{{'Avoid opening this link or entering personal information.' if result.phishing else 'This result cannot confirm safety. Verify the domain independently before signing in.'}}</p>
+{% for note in result.notes %}<p class="note">{{note}}</p>{% endfor %}
+<details open><summary>Extracted features &nbsp; · &nbsp; {{result.flags.values()|sum}} of {{result.flags|length}} present</summary>
+<div class="flags">{% for key,value in result.flags.items() %}<div>{{key}} <strong>{{'Yes' if value else 'No'}}</strong></div>{% endfor %}</div></details>
+</section>
+{% endif %}
+<section class="box">
+<b>BERNOULLI NAÏVE BAYES</b>
+<h2>Model performance</h2>
+<p>PhiUSIIL dataset · {{'{:,}'.format(r.training)}} training URLs · {{'{:,}'.format(r.testing)}} test URLs</p>
+<div class="stats">{% for name in ['accuracy','precision','recall','f1'] %}<div>{{name|capitalize}}<strong>{{'%.1f'|format(100*r[name])}}%</strong></div>{% endfor %}</div>
+<details><summary>How to interpret these results</summary>
+<p>The model uses 12 hostname features. It ignores page content, path and query text. Separate warnings do not change its prediction.</p>
+<table><tr><th>Actual class</th><th>Predicted legitimate</th><th>Predicted phishing</th></tr>
+<tr><td>Legitimate</td><td>{{r.tn}}</td><td>{{r.fp}}</td></tr>
+<tr><td>Phishing</td><td>{{r.fn}}</td><td>{{r.tp}}</td></tr></table>
+<p>Phishing is the positive class. The model missed {{r.fn}} phishing URLs. Test groups use hostnames with the leading www. removed. Related subdomains can occur in different groups.</p>
+</details>
+</section>
+<footer>Academic prototype · Links are processed locally and never opened. Avoid pasting private tokens.</footer>
+</main></body></html>

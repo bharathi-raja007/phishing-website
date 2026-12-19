@@ -1,0 +1,50 @@
+{
+  "model": [
+    {
+      "prior": 0.5723552549858533,
+      "probabilities": {
+        "IP address as host": 9.27437305238166e-06,
+        "Long host (24+ characters)": 0.05436637483306128,
+        "Four or more host labels": 0.012845006677548598,
+        "Hyphen in host": 0.07511314735123906,
+        "Three or more digits": 0.007029974773705297,
+        "Internationalized host encoding": 9.27437305238166e-06,
+        "Account or payment terms": 0.0012056684968096156,
+        "Hosted site suffix": 9.27437305238166e-06,
+        "Long individual label": 0.09207597566404511,
+        "Five consecutive consonants": 0.03507567888410743,
+        "Long top-level suffix": 0.003644828609585992,
+        "Selected domain endings": 0.0006770292328238611
+      }
+    },
+    {
+      "prior": 0.42764474501414673,
+      "probabilities": {
+        "IP address as host": 0.005858768913769348,
+        "Long host (24+ characters)": 0.38054690118292517,
+        "Four or more host labels": 0.14053597805444187,
+        "Hyphen in host": 0.3125876643124015,
+        "Three or more digits": 0.24451671362784405,
+        "Internationalized host encoding": 0.0015391681044648288,
+        "Account or payment terms": 0.029082829586783016,
+        "Hosted site suffix": 0.13274083636408773,
+        "Long individual label": 0.21054330151558406,
+        "Five consecutive consonants": 0.11877660960987053,
+        "Long top-level suffix": 0.0170798009011581,
+        "Selected domain endings": 0.10400556086540969
+      }
+    }
+  ],
+  "report": {
+    "training": 188383,
+    "testing": 46983,
+    "tn": 24750,
+    "fp": 2278,
+    "fn": 8649,
+    "tp": 11306,
+    "accuracy": 0.7674265159738629,
+    "precision": 0.8323027090694936,
+    "recall": 0.566574793284891,
+    "f1": 0.6742001848594174
+  }
+}
